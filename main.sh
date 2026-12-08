@@ -3,7 +3,7 @@ set -euo pipefail
 
 HELIX_VERSION="25.07.1"
 
-echo "Setting up machine..."
+echo "Setting up machine"
 echo ""
 
 echo "date:"
@@ -19,13 +19,27 @@ if [ "$(id -u)" -eq 0 ]; then
     exit 1
 fi
 
+echo "Updating Ubuntu"
+sudo apt update
+sudo apt upgrade -y
+
 echo "Creating default directories"
 mkdir -p "$HOME/Apps"
 mkdir -p "$HOME/Apps/Helix"
 mkdir -p "$HOME/.local/bin"
 mkdir -p "$HOME/.config/helix"
 
-echo "Installing application..."
+echo "Installing applications"
+
+echo "--- dev tools"
+sudo apt install -y build-essential cmake make pkg-config gdb git curl wget
+
+echo "--- fortran"
+sudo apt install -y gfortran
+
+echo "--- netcdf"
+sudo apt install -y libnetcdf-dev libnetcdff-dev netcdf-bin nco cdo hdf5-tools
+
 echo "--- nvm"
 curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash
 export NVM_DIR="$HOME/.nvm"
@@ -49,10 +63,11 @@ echo "theme = 'dark_plus'" > "$HOME/.config/helix/config.toml"
 
 export PATH="$HOME/.local/bin:$PATH"
 
-echo "--- dotfiles"
+echo "Setting up dotfiles"
 DOTFILES="$HOME/agent-based-development/dotfiles"
 mv "$HOME/.bashrc" "$HOME/.bashrc.orig"
 ln -s "$DOTFILES/bashrc" "$HOME/.bashrc"
+ln -s "$DOTFILES/bash_aliases" "$HOME/.bash_aliases"
 ln -s "$DOTFILES/inputrc" "$HOME/.inputrc"
 
 echo ""
