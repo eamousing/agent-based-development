@@ -51,7 +51,7 @@ if [ -n "$force_color_prompt" ]; then
 fi
 
 # Add git info to prompt
-source "$HOME/agents-based-development/dotfiles/git-prompt"
+source "$HOME/agent-based-development/scripts/git-prompt"
 GIT_PS1_SHOWDIRTYSTATE=1
 GIT_PS1_SHOWSTASHSTATE=1
 GIT_PS1_SHOWUNTRACKEDFILES=1
