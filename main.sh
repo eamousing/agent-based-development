@@ -21,6 +21,7 @@ fi
 
 echo "Creating default directories"
 mkdir -p "$HOME/Apps"
+mkdir -p "$HOME/Apps/Helix"
 mkdir -p "$HOME/.local/bin"
 mkdir -p "$HOME/.config/helix"
 
@@ -41,11 +42,18 @@ HX_DIR="$HOME/Apps/Helix/helix-$HELIX_VERSION-x86_64-linux"
 TARBALL="helix-$HELIX_VERSION-x86_64-linux.tar.xz"
 wget -q "https://github.com/helix-editor/helix/releases/download/$HELIX_VERSION/$TARBALL" -O "$HOME/Apps/Helix/$TARBALL"
 tar -xf "$HOME/Apps/Helix/$TARBALL" -C "$HOME/Apps/Helix"
+rm "$HOME/Apps/Helix/$TARBALL"
 ln -sf "$HX_DIR/hx" "$HOME/.local/bin/hx"
 ln -sfn "$HX_DIR/runtime" "$HOME/.config/helix/runtime"
 echo "theme = 'dark_plus'" > "$HOME/.config/helix/config.toml"
 
 export PATH="$HOME/.local/bin:$PATH"
+
+echo "--- dotfiles"
+DOTFILES="$HOME/agent-based-development/dotfiles"
+mv "$HOME/.bashrc" "$HOME/.bashrc.orig"
+ln -s "$DOTFILES/bashrc" "$HOME/.bashrc"
+ln -s "$DOTFILES/inputrc" "$HOME/.inputrc"
 
 echo ""
 echo "Setup complete."

@@ -1,0 +1,21 @@
+# Readline sensible defaults
+
+# Use Emacs-style key bindings
+set editing-mode emacs
+
+# Case-insensitive completion
+set completion-ignore-case on
+set show-all-if-ambiguous on
+set menu-complete-display-prefix on
+
+# History search with up/down arrows
+"\e[A": history-search-backward
+"\e[B": history-search-forward
+
+# Better word navigation
+"\e[1;5C": forward-word
+"\e[1;5D": backward-word
+
+# Menu completion with Tab
+TAB: menu-complete
+"\e[Z": menu-complete-backward
